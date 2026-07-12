@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFEDE7}
+a{color:#0E5F4F;text-decoration:none}
+a:hover{color:#0A4A3E}
+input,select{font-family:'Manrope',system-ui,sans-serif;outline:none}
+input:focus,select:focus{border-color:#0E5F4F !important}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes snackIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;font-family:'Manrope',system-ui,sans-serif;box-sizing:border-box">
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" hint-size="428,908">
+<div style="height:100%;position:relative;overflow:hidden;background:#FFFFFF;font-family:'Manrope',system-ui,sans-serif">
+
+  <!-- ══════════ ONBOARDING ══════════ -->
+  <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Onboarding" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#FFFFFF;padding:28px 24px 24px;box-sizing:border-box">
+    <div style="display:flex;justify-content:flex-end">
+      <button onClick="{{ obSkip }}" style="border:none;background:none;color:#6B7671;font:600 13px 'Manrope',sans-serif;cursor:pointer;padding:8px">{{ t.skip }}</button>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <sc-if value="{{ obIs0 }}" hint-placeholder-val="{{ true }}">
+        <div style="width:76px;height:76px;border-radius:22px;background:#0E5F4F;display:flex;align-items:center;justify-content:center">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"></path><path d="M3 21h12"></path><path d="M14 10h2a2 2 0 0 1 2 2v4.5a1.5 1.5 0 0 0 3 0V9l-2.5-2.5"></path><rect x="6.5" y="7" width="5" height="4" rx="1"></rect></svg>
+        </div>
+        <div style="font:800 30px/1.15 'Manrope',sans-serif;color:#17211C;letter-spacing:-0.5px">{{ t.ob1_t }}</div>
+        <div style="font:500 15px/1.55 'Manrope',sans-serif;color:#6B7671;max-width:300px">{{ t.ob1_s }}</div>
+      </sc-if>
+      <sc-if value="{{ obIs1 }}" hint-placeholder-val="{{ false }}">
+        <div style="font:800 26px/1.2 'Manrope',sans-serif;color:#17211C;letter-spacing:-0.4px">{{ t.ob2_t }}</div>
+        <div style="font:500 15px/1.5 'Manrope',sans-serif;color:#6B7671">{{ t.ob2_s }}</div>
+        <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px">
+          <div style="width:44px;height:44px;border-radius:12px;background:#E5F0EC;display:flex;align-items:center;justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5F4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h-2v-5l2-6h10l2 6h2a1 1 0 0 1 1 1v4h-2"></path><circle cx="7.5" cy="17.5" r="1.8"></circle><circle cx="16.5" cy="17.5" r="1.8"></circle></svg>
+          </div>
+          <div>
+            <div style="font:700 15px 'Manrope',sans-serif;color:#17211C">{{ vehName }}</div>
+            <div style="font:500 12.5px 'Manrope',sans-serif;color:#6B7671">50 l · {{ obFuelLabel }}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <sc-for list="{{ obFuelChips }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.onClick }}" style="{{ c.st }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <div>
+          <div style="font:700 12px 'Manrope',sans-serif;color:#6B7671;margin-bottom:6px">{{ t.your_name }}</div>
+          <input type="text" value="{{ userName }}" onChange="{{ onName }}" placeholder="Max" style="width:100%;box-sizing:border-box;height:46px;border:1.5px solid #ECEFEA;border-radius:12px;padding:0 12px;font:600 14px 'Manrope',sans-serif;color:#17211C">
+        </div>
+      </sc-if>
+      <sc-if value="{{ obIs2 }}" hint-placeholder-val="{{ false }}">
+        <div style="width:76px;height:76px;border-radius:22px;background:#E5F0EC;display:flex;align-items:center;justify-content:center">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E5F4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+        </div>
+        <div style="font:800 26px/1.2 'Manrope',sans-serif;color:#17211C;letter-spacing:-0.4px">{{ t.ob3_t }}</div>
+        <div style="font:500 15px/1.55 'Manrope',sans-serif;color:#6B7671">{{ t.ob3_s }}</div>
+      </sc-if>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;gap:6px;justify-content:center">
+        <div style="{{ obDot0 }}"></div><div style="{{ obDot1 }}"></div><div style="{{ obDot2 }}"></div>
+      </div>
+      <button onClick="{{ obNext }}" style="height:52px;border:none;border-radius:26px;background:#0E5F4F;color:#fff;font:700 15px 'Manrope',sans-serif;cursor:pointer">{{ obBtnLabel }}</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ HOME ══════════ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Home" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#FFFFFF;animation:fadeIn .18s ease">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px 8px">
+      <div>
+        <div style="font:600 12.5px 'Manrope',sans-serif;color:#6B7671">{{ greetName }}</div>
+        <div style="font:800 22px 'Manrope',sans-serif;color:#17211C;letter-spacing:-0.4px">TankApp</div>
+      </div>
+      <button onClick="{{ goSettings }}" style="width:42px;height:42px;border:1.5px solid #ECEFEA;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#17211C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+    </div>
+    <div style="flex:1;overflow:auto;padding:8px 20px 100px;display:flex;flex-direction:column;gap:16px">
+      <!-- best price card -->
+      <div onClick="{{ goStations }}" style="background:#0E5F4F;border-radius:20px;padding:18px 18px 16px;color:#fff;cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="font:600 12px 'Manrope',sans-serif;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:0.8px">{{ t.best_near }}</div>
+          <div style="font:700 11px 'Manrope',sans-serif;background:rgba(255,255,255,0.16);border-radius:20px;padding:4px 10px">{{ fuelLabel }}</div>
+        </div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px">
+          <div>
+            <div style="font:800 40px/1 'Manrope',sans-serif;letter-spacing:-1px">{{ best.priceMain }}<span style="font-size:22px;vertical-align:top">{{ best.priceSup }}</span><span style="font:600 15px 'Manrope',sans-serif;color:rgba(255,255,255,0.7);margin-left:4px">{{ t.per_l }}</span></div>
+            <div style="font:600 13px 'Manrope',sans-serif;color:rgba(255,255,255,0.85);margin-top:8px">{{ best.brand }} · {{ best.street }}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font:700 13px 'Manrope',sans-serif">{{ best.distStr }}</div>
+            <div style="font:500 11.5px 'Manrope',sans-serif;color:rgba(255,255,255,0.7)">{{ t.km }}</div>
+          </div>
+        </div>
+      </div>
+      <!-- tank recommendation -->
+      <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:13px 14px;display:flex;gap:12px;align-items:center">
+        <div style="width:42px;height:42px;border-radius:12px;background:{{ rec.bg }};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ rec.c }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"></path></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font:800 14px 'Manrope',sans-serif;color:{{ rec.c }}">{{ rec.title }}</div>
+          <div style="font:500 12px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ rec.sub }}</div>
+        </div>
+      </div>
+      <!-- quick stats -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:12px">
+          <div style="font:800 19px 'Manrope',sans-serif;color:#17211C">{{ avgConsStr }}</div>
+          <div style="font:600 11px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ t.quick_cons }} · {{ t.l100 }}</div>
+        </div>
+        <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:12px">
+          <div style="font:800 19px 'Manrope',sans-serif;color:#17211C">{{ monthCostStr }}</div>
+          <div style="font:600 11px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ t.quick_month }}</div>
+        </div>
+        <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:12px">
+          <div style="font:800 19px 'Manrope',sans-serif;color:#17211C">{{ lastPriceStr }}</div>
+          <div style="font:600 11px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ t.quick_last }} · {{ t.per_l }}</div>
+        </div>
+      </div>
+      <!-- ad slot -->
+      <div style="border:1.5px dashed #DDE3DD;border-radius:12px;height:56px;display:flex;align-items:center;justify-content:center;gap:8px;background:#FAFBF9;flex-shrink:0"><span style="font:800 9px 'Manrope',sans-serif;color:#9AA49E;border:1px solid #DDE3DD;border-radius:4px;padding:2px 5px;letter-spacing:0.6px">{{ t.ad }}</span><span style="font:600 12px 'Manrope',sans-serif;color:#9AA49E">{{ t.ad_ph }}</span></div>
+      <!-- recent fillups -->
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:4px">
+        <div style="font:700 16px 'Manrope',sans-serif;color:#17211C">{{ t.recent }}</div>
+        <button onClick="{{ goStats }}" style="border:none;background:none;color:#0E5F4F;font:700 12.5px 'Manrope',sans-serif;cursor:pointer;padding:4px">{{ t.see_all }}</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ recent }}" as="f" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #ECEFEA;border-radius:16px;padding:12px 14px">
+            <div style="width:42px;height:42px;border-radius:12px;background:#F3F6F3;display:flex;align-items:center;justify-content:center;font:800 12px 'Manrope',sans-serif;color:#0E5F4F;flex-shrink:0">{{ f.initials }}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font:700 14px 'Manrope',sans-serif;color:#17211C">{{ f.brand }}</div>
+              <div style="font:500 12px 'Manrope',sans-serif;color:#6B7671">{{ f.dateStr }} · {{ f.litersStr }} l</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font:700 14px 'Manrope',sans-serif;color:#17211C">{{ f.totalStr }}</div>
+              <div style="font:600 11.5px 'Manrope',sans-serif;color:#6B7671">{{ f.consStr }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ STATIONS ══════════ -->
+  <sc-if value="{{ isStations }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Tankstellen" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#FFFFFF;animation:fadeIn .18s ease">
+    <div style="padding:18px 20px 10px">
+      <div style="font:800 22px 'Manrope',sans-serif;color:#17211C;letter-spacing:-0.4px">{{ t.st_title }}</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <sc-for list="{{ fuelChips }}" as="c" hint-placeholder-count="3">
+          <button onClick="{{ c.onClick }}" style="{{ c.st }}">{{ c.label }}</button>
+        </sc-for>
+        <div style="flex:1"></div>
+        <button onClick="{{ toggleSort }}" style="height:34px;border:1.5px solid #ECEFEA;border-radius:17px;background:#fff;color:#17211C;font:700 12px 'Manrope',sans-serif;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:5px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#17211C" stroke-width="2" stroke-linecap="round"><path d="M11 5h10M11 12h7M11 19h4M7 5v14M7 19l-3-3M7 19l3-3"></path></svg>
+          {{ sortLabel }}
+        </button>
+      </div>
+    </div>
+    <div style="flex:1;overflow:auto;padding:4px 20px 100px;display:flex;flex-direction:column;gap:10px">
+      <div style="border:1.5px dashed #DDE3DD;border-radius:12px;height:56px;display:flex;align-items:center;justify-content:center;gap:8px;background:#FAFBF9;flex-shrink:0"><span style="font:800 9px 'Manrope',sans-serif;color:#9AA49E;border:1px solid #DDE3DD;border-radius:4px;padding:2px 5px;letter-spacing:0.6px">{{ t.ad }}</span><span style="font:600 12px 'Manrope',sans-serif;color:#9AA49E">{{ t.ad_ph }}</span></div>
+      <sc-for list="{{ stationList }}" as="s" hint-placeholder-count="5">
+        <div onClick="{{ s.onOpen }}" style="display:flex;align-items:center;gap:12px;border:1.5px solid #ECEFEA;border-radius:16px;padding:13px 14px;cursor:pointer" style-hover="background:#FAFBF9">
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="font:800 14.5px 'Manrope',sans-serif;color:#17211C">{{ s.brand }}</div>
+              <div style="font:700 10.5px 'Manrope',sans-serif;color:{{ s.openC }};background:{{ s.openBg }};border-radius:10px;padding:2px 8px">{{ s.openStr }}</div>
+            </div>
+            <div style="font:500 12.5px 'Manrope',sans-serif;color:#6B7671;margin-top:3px">{{ s.street }} · {{ s.distStr }} km</div>
+          </div>
+          <div style="font:800 20px 'Manrope',sans-serif;color:{{ s.priceC }};letter-spacing:-0.3px">{{ s.priceMain }}<span style="font-size:12px;vertical-align:top">{{ s.priceSup }}</span></div>
+          <button onClick="{{ s.onFav }}" style="width:36px;height:36px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="{{ s.favFill }}" stroke="{{ s.favStroke }}" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"></path></svg>
+          </button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ MAP ══════════ -->
+  <sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Karte" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#FFFFFF;animation:fadeIn .18s ease">
+    <div style="padding:18px 20px 10px;display:flex;align-items:center;justify-content:space-between">
+      <div style="font:800 22px 'Manrope',sans-serif;color:#17211C;letter-spacing:-0.4px">{{ t.map_title }}</div>
+      <div style="font:700 11px 'Manrope',sans-serif;background:#E5F0EC;color:#0E5F4F;border-radius:20px;padding:5px 12px">{{ fuelLabel }}</div>
+    </div>
+    <div style="flex:1;position:relative;margin:4px 20px 100px;border-radius:20px;overflow:hidden;background:#EAEFE9">
+      <!-- stylized roads -->
+      <div style="position:absolute;left:0;right:0;top:30%;height:14px;background:#FFFFFF;transform:rotate(-4deg)"></div>
+      <div style="position:absolute;left:0;right:0;top:62%;height:10px;background:#FFFFFF;transform:rotate(3deg)"></div>
+      <div style="position:absolute;top:0;bottom:0;left:38%;width:12px;background:#FFFFFF;transform:rotate(6deg)"></div>
+      <div style="position:absolute;top:0;bottom:0;left:74%;width:8px;background:#FFFFFF;transform:rotate(-3deg)"></div>
+      <div style="position:absolute;left:8%;top:8%;width:22%;height:14%;border-radius:10px;background:#DFE8DE"></div>
+      <div style="position:absolute;left:52%;top:72%;width:26%;height:16%;border-radius:10px;background:#DFE8DE"></div>
+      <div style="position:absolute;left:12%;top:78%;width:18%;height:12%;border-radius:10px;background:#D4E4EE"></div>
+      <!-- user position -->
+      <div style="position:absolute;left:48%;top:48%;width:16px;height:16px;border-radius:50%;background:#2A78D6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(42,120,214,0.18)"></div>
+      <!-- pins -->
+      <sc-for list="{{ pins }}" as="p" hint-placeholder-count="6">
+        <button onClick="{{ p.onClick }}" style="{{ p.st }}">{{ p.price }}</button>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ STATS ══════════ -->
+  <sc-if value="{{ isStats }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Statistik" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#FFFFFF;animation:fadeIn .18s ease">
+    <div style="padding:18px 20px 10px">
+      <div style="font:800 22px 'Manrope',sans-serif;color:#17211C;letter-spacing:-0.4px">{{ t.stats_title }}</div>
+      <div style="font:600 12.5px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ vehName }}</div>
+    </div>
+    <div style="flex:1;overflow:auto;padding:8px 20px 100px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:14px">
+          <div style="font:800 22px 'Manrope',sans-serif;color:#17211C">{{ avgConsStr }} <span style="font:600 12px 'Manrope',sans-serif;color:#6B7671">{{ t.l100 }}</span></div>
+          <div style="font:600 11.5px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ t.s_avg }}</div>
+        </div>
+        <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:14px">
+          <div style="font:800 22px 'Manrope',sans-serif;color:#17211C">{{ avgPriceStr }} <span style="font:600 12px 'Manrope',sans-serif;color:#6B7671">{{ t.per_l }}</span></div>
+          <div style="font:600 11.5px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ t.s_avgp }}</div>
+        </div>
+        <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:14px">
+          <div style="font:800 22px 'Manrope',sans-serif;color:#17211C">{{ totalCostStr }}</div>
+          <div style="font:600 11.5px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ t.s_total }}</div>
+        </div>
+        <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:14px">
+          <div style="font:800 22px 'Manrope',sans-serif;color:#17211C">{{ totalKmStr }}</div>
+          <div style="font:600 11.5px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ t.s_km }}</div>
+        </div>
+      </div>
+      <!-- monthly bars -->
+      <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:16px">
+        <div style="font:700 14px 'Manrope',sans-serif;color:#17211C;margin-bottom:14px">{{ t.s_cost }}</div>
+        <div style="display:flex;align-items:flex-end;gap:10px;height:120px">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="6">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+              <div style="font:700 10.5px 'Manrope',sans-serif;color:#6B7671">{{ b.amtStr }}</div>
+              <div style="width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:{{ b.bg }};height:{{ b.hStr }}"></div>
+              <div style="font:600 11px 'Manrope',sans-serif;color:#6B7671">{{ b.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <!-- ad slot -->
+      <div style="border:1.5px dashed #DDE3DD;border-radius:12px;height:56px;display:flex;align-items:center;justify-content:center;gap:8px;background:#FAFBF9;flex-shrink:0"><span style="font:800 9px 'Manrope',sans-serif;color:#9AA49E;border:1px solid #DDE3DD;border-radius:4px;padding:2px 5px;letter-spacing:0.6px">{{ t.ad }}</span><span style="font:600 12px 'Manrope',sans-serif;color:#9AA49E">{{ t.ad_ph }}</span></div>
+      <!-- all fillups -->
+      <div style="font:700 16px 'Manrope',sans-serif;color:#17211C;margin-top:4px">{{ t.fills }}</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ allFills }}" as="f" hint-placeholder-count="6">
+          <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #ECEFEA;border-radius:16px;padding:12px 14px">
+            <div style="width:42px;height:42px;border-radius:12px;background:#F3F6F3;display:flex;align-items:center;justify-content:center;font:800 12px 'Manrope',sans-serif;color:#0E5F4F;flex-shrink:0">{{ f.initials }}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font:700 14px 'Manrope',sans-serif;color:#17211C">{{ f.brand }}</div>
+              <div style="font:500 12px 'Manrope',sans-serif;color:#6B7671">{{ f.dateStr }} · {{ f.litersStr }} l · {{ f.ppl }} {{ t.per_l }}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font:700 14px 'Manrope',sans-serif;color:#17211C">{{ f.totalStr }}</div>
+              <div style="font:600 11.5px 'Manrope',sans-serif;color:#6B7671">{{ f.consStr }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ SETTINGS ══════════ -->
+  <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Einstellungen" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#FFFFFF;animation:fadeIn .18s ease">
+    <div style="padding:14px 12px 6px;display:flex;align-items:center;gap:4px">
+      <button onClick="{{ goHome }}" style="width:42px;height:42px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17211C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+      </button>
+      <div style="font:800 20px 'Manrope',sans-serif;color:#17211C;letter-spacing:-0.3px">{{ t.set_title }}</div>
+    </div>
+    <div style="flex:1;overflow:auto;padding:8px 20px 40px;display:flex;flex-direction:column;gap:14px">
+      <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+        <div style="font:700 14px 'Manrope',sans-serif;color:#17211C">{{ t.profile }}</div>
+        <div>
+          <div style="font:700 12px 'Manrope',sans-serif;color:#6B7671;margin-bottom:6px">{{ t.your_name }}</div>
+          <input type="text" value="{{ userName }}" onChange="{{ onName }}" placeholder="Max" style="width:100%;box-sizing:border-box;height:44px;border:1.5px solid #ECEFEA;border-radius:12px;padding:0 12px;font:600 13.5px 'Manrope',sans-serif;color:#17211C">
+        </div>
+        <div>
+          <div style="font:700 12px 'Manrope',sans-serif;color:#6B7671;margin-bottom:6px">{{ t.veh_name }}</div>
+          <input type="text" value="{{ vehName }}" onChange="{{ onVehName }}" placeholder="VW Golf 1.5 TSI" style="width:100%;box-sizing:border-box;height:44px;border:1.5px solid #ECEFEA;border-radius:12px;padding:0 12px;font:600 13.5px 'Manrope',sans-serif;color:#17211C">
+        </div>
+      </div>
+      <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font:700 14px 'Manrope',sans-serif;color:#17211C">{{ t.set_lang }}</div>
+        <div style="display:flex;background:#F3F6F3;border-radius:18px;padding:3px">
+          <button onClick="{{ setDe }}" style="{{ langDeSt }}">DE</button>
+          <button onClick="{{ setEn }}" style="{{ langEnSt }}">EN</button>
+        </div>
+      </div>
+      <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:14px 16px">
+        <div style="font:700 14px 'Manrope',sans-serif;color:#17211C;margin-bottom:10px">{{ t.set_fuel }}</div>
+        <div style="display:flex;gap:8px">
+          <sc-for list="{{ fuelChips }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.onClick }}" style="{{ c.st }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:14px 16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <div style="font:700 14px 'Manrope',sans-serif;color:#17211C">{{ t.set_radius }}</div>
+          <div style="font:700 13px 'Manrope',sans-serif;color:#0E5F4F">{{ radiusStr }} km</div>
+        </div>
+        <input type="range" min="1" max="25" value="{{ radius }}" onChange="{{ onRadius }}" style="width:100%;margin-top:12px;accent-color:#0E5F4F">
+      </div>
+      <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div>
+          <div style="font:700 14px 'Manrope',sans-serif;color:#17211C">{{ t.set_alarm }}</div>
+          <div style="font:500 12px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ t.set_alarm_sub }}</div>
+        </div>
+        <button onClick="{{ toggleAlarm }}" style="{{ alarmTrackSt }}">
+          <div style="{{ alarmKnobSt }}"></div>
+        </button>
+      </div>
+      <div style="border:1.5px solid #ECEFEA;border-radius:16px;padding:14px 16px">
+        <div style="font:700 14px 'Manrope',sans-serif;color:#17211C">{{ t.set_api }}</div>
+        <div style="font:500 12px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ t.set_api_sub }}</div>
+        <input type="text" value="{{ apiKey }}" onChange="{{ onApiKey }}" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" style="width:100%;box-sizing:border-box;margin-top:10px;height:44px;border:1.5px solid #ECEFEA;border-radius:12px;padding:0 12px;font:600 13px 'Manrope',sans-serif;color:#17211C">
+        <div style="font:500 11.5px 'Manrope',sans-serif;color:#9AA49E;margin-top:8px">creativecommons.tankerkoenig.de</div>
+      </div>
+      <div style="font:500 11.5px 'Manrope',sans-serif;color:#9AA49E;text-align:center;margin-top:8px">TankApp Prototyp · v0.1 · {{ vehName }}</div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ ADD FILL-UP ══════════ -->
+  <sc-if value="{{ isAdd }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Tankung erfassen" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#FFFFFF;animation:fadeIn .18s ease;z-index:5">
+    <div style="padding:14px 12px 6px;display:flex;align-items:center;gap:4px">
+      <button onClick="{{ goHome }}" style="width:42px;height:42px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17211C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      </button>
+      <div style="font:800 20px 'Manrope',sans-serif;color:#17211C;letter-spacing:-0.3px">{{ t.add_title }}</div>
+    </div>
+    <div style="flex:1;overflow:auto;padding:8px 20px 24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <div style="font:700 12px 'Manrope',sans-serif;color:#6B7671;margin-bottom:6px">{{ t.date }}</div>
+          <input type="date" value="{{ form.date }}" onChange="{{ onFDate }}" style="width:100%;box-sizing:border-box;height:46px;border:1.5px solid #ECEFEA;border-radius:12px;padding:0 12px;font:600 13.5px 'Manrope',sans-serif;color:#17211C">
+        </div>
+        <div>
+          <div style="font:700 12px 'Manrope',sans-serif;color:#6B7671;margin-bottom:6px">{{ t.station }}</div>
+          <select value="{{ form.stationId }}" onChange="{{ onFStation }}" style="width:100%;box-sizing:border-box;height:46px;border:1.5px solid #ECEFEA;border-radius:12px;padding:0 10px;font:600 13.5px 'Manrope',sans-serif;color:#17211C;background:#fff">
+            <sc-for list="{{ stationOpts }}" as="o" hint-placeholder-count="6">
+              <option value="{{ o.id }}">{{ o.label }}</option>
+            </sc-for>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div style="font:700 12px 'Manrope',sans-serif;color:#6B7671;margin-bottom:6px">{{ t.fuel }}</div>
+        <div style="display:flex;gap:8px">
+          <sc-for list="{{ formFuelChips }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.onClick }}" style="{{ c.st }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <div style="font:700 12px 'Manrope',sans-serif;color:#6B7671;margin-bottom:6px">{{ t.liters }}</div>
+          <input type="text" inputMode="decimal" value="{{ form.liters }}" onChange="{{ onFLiters }}" placeholder="41,20" style="width:100%;box-sizing:border-box;height:46px;border:1.5px solid #ECEFEA;border-radius:12px;padding:0 12px;font:600 14px 'Manrope',sans-serif;color:#17211C">
+        </div>
+        <div>
+          <div style="font:700 12px 'Manrope',sans-serif;color:#6B7671;margin-bottom:6px">{{ t.ppl }}</div>
+          <input type="text" inputMode="decimal" value="{{ form.price }}" onChange="{{ onFPrice }}" placeholder="1,719" style="width:100%;box-sizing:border-box;height:46px;border:1.5px solid #ECEFEA;border-radius:12px;padding:0 12px;font:600 14px 'Manrope',sans-serif;color:#17211C">
+        </div>
+      </div>
+      <div>
+        <div style="font:700 12px 'Manrope',sans-serif;color:#6B7671;margin-bottom:6px">{{ t.odo }}</div>
+        <input type="text" inputMode="numeric" value="{{ form.odo }}" onChange="{{ onFOdo }}" placeholder="48830" style="width:100%;box-sizing:border-box;height:46px;border:1.5px solid #ECEFEA;border-radius:12px;padding:0 12px;font:600 14px 'Manrope',sans-serif;color:#17211C">
+      </div>
+      <button onClick="{{ toggleFull }}" style="display:flex;align-items:center;gap:12px;border:1.5px solid #ECEFEA;border-radius:14px;padding:13px 14px;background:#fff;cursor:pointer;text-align:left">
+        <div style="{{ fullBoxSt }}">
+          <sc-if value="{{ form.full }}" hint-placeholder-val="{{ true }}">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+          </sc-if>
+        </div>
+        <div style="font:700 13.5px 'Manrope',sans-serif;color:#17211C">{{ t.fulltank }}</div>
+      </button>
+      <div style="background:#F3F6F3;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center">
+        <div style="font:700 14px 'Manrope',sans-serif;color:#6B7671">{{ t.total }}</div>
+        <div style="font:800 26px 'Manrope',sans-serif;color:#17211C;letter-spacing:-0.5px">{{ formTotalStr }}</div>
+      </div>
+      <button onClick="{{ saveFillup }}" style="{{ saveBtnSt }}">{{ t.save }}</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ BOTTOM NAV ══════════ -->
+  <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;left:0;right:0;bottom:0;height:68px;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);border-top:1.5px solid #ECEFEA;display:flex;align-items:stretch;z-index:10">
+    <button onClick="{{ goHome }}" style="flex:1;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{ navHomeC }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
+      <span style="font:700 10.5px 'Manrope',sans-serif;color:{{ navHomeC }}">{{ t.nav_home }}</span>
+    </button>
+    <button onClick="{{ goStations }}" style="flex:1;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{ navStC }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"></path><path d="M3 21h12"></path><path d="M14 10h2a2 2 0 0 1 2 2v4.5a1.5 1.5 0 0 0 3 0V9l-2.5-2.5"></path><rect x="6.5" y="7" width="5" height="4" rx="1"></rect></svg>
+      <span style="font:700 10.5px 'Manrope',sans-serif;color:{{ navStC }}">{{ t.nav_st }}</span>
+    </button>
+    <div style="width:64px"></div>
+    <button onClick="{{ goMap }}" style="flex:1;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{ navMapC }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg>
+      <span style="font:700 10.5px 'Manrope',sans-serif;color:{{ navMapC }}">{{ t.nav_map }}</span>
+    </button>
+    <button onClick="{{ goStats }}" style="flex:1;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{ navStatsC }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+      <span style="font:700 10.5px 'Manrope',sans-serif;color:{{ navStatsC }}">{{ t.nav_stats }}</span>
+    </button>
+  </div>
+  <!-- FAB -->
+  <button onClick="{{ goAdd }}" style="position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;border:none;background:#0E5F4F;color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(14,95,79,0.35);display:flex;align-items:center;justify-content:center;z-index:11">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+  </button>
+  </sc-if>
+
+  <!-- ══════════ STATION BOTTOM SHEET ══════════ -->
+  <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeStation }}" style="position:absolute;inset:0;background:rgba(23,33,28,0.35);z-index:20;display:flex;flex-direction:column;justify-content:flex-end">
+    <div onClick="{{ stopProp }}" style="background:#fff;border-radius:24px 24px 0 0;padding:12px 20px 26px;animation:sheetUp .22s ease">
+      <div style="width:36px;height:4px;border-radius:2px;background:#DDE3DD;margin:0 auto 16px"></div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div>
+          <div style="font:800 20px 'Manrope',sans-serif;color:#17211C">{{ sel.brand }}</div>
+          <div style="font:500 13px 'Manrope',sans-serif;color:#6B7671;margin-top:2px">{{ sel.street }} · {{ sel.distStr }} km</div>
+        </div>
+        <div style="font:700 10.5px 'Manrope',sans-serif;color:{{ sel.openC }};background:{{ sel.openBg }};border-radius:10px;padding:3px 9px;margin-top:4px">{{ sel.openStr }}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px">
+        <div style="border:1.5px solid #ECEFEA;border-radius:14px;padding:10px;text-align:center">
+          <div style="font:600 11px 'Manrope',sans-serif;color:#6B7671">Super E5</div>
+          <div style="font:800 17px 'Manrope',sans-serif;color:#17211C;margin-top:2px">{{ sel.e5Str }}</div>
+        </div>
+        <div style="border:1.5px solid #ECEFEA;border-radius:14px;padding:10px;text-align:center">
+          <div style="font:600 11px 'Manrope',sans-serif;color:#6B7671">Super E10</div>
+          <div style="font:800 17px 'Manrope',sans-serif;color:#17211C;margin-top:2px">{{ sel.e10Str }}</div>
+        </div>
+        <div style="border:1.5px solid #ECEFEA;border-radius:14px;padding:10px;text-align:center">
+          <div style="font:600 11px 'Manrope',sans-serif;color:#6B7671">Diesel</div>
+          <div style="font:800 17px 'Manrope',sans-serif;color:#17211C;margin-top:2px">{{ sel.dieselStr }}</div>
+        </div>
+      </div>
+      <div style="border:1.5px solid #ECEFEA;border-radius:14px;padding:12px 14px;margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <div style="font:700 12.5px 'Manrope',sans-serif;color:#17211C">{{ t.chart_t }} · {{ fuelLabel }}</div>
+          <div style="display:flex;gap:10px;font:600 10.5px 'Manrope',sans-serif;color:#9AA49E;align-items:center">
+            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2.5px;background:#0E5F4F;border-radius:2px;display:inline-block"></span>{{ t.chart_7d }}</span>
+            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2.5px;background:#E8A33D;border-radius:2px;display:inline-block"></span>{{ t.forecast }}</span>
+          </div>
+        </div>
+        <svg width="100%" height="84" viewBox="0 0 300 84" preserveAspectRatio="none" style="display:block;margin-top:8px">
+          <line x1="0" y1="72" x2="300" y2="72" stroke="#ECEFEA" stroke-width="1"></line>
+          <line x1="0" y1="12" x2="300" y2="12" stroke="#ECEFEA" stroke-width="1"></line>
+          <polyline points="{{ sel.histPts }}" fill="none" stroke="#0E5F4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="{{ sel.forePts }}" fill="none" stroke="#E8A33D" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+        <div style="display:flex;justify-content:space-between;font:600 10.5px 'Manrope',sans-serif;color:#9AA49E;margin-top:4px">
+          <span>{{ sel.loStr }} €</span><span>{{ sel.hiStr }} €</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:10px;border-top:1.5px solid #ECEFEA;flex-wrap:wrap">
+          <span style="width:8px;height:8px;border-radius:50%;background:{{ sel.recC }};display:inline-block"></span>
+          <span style="font:700 12px 'Manrope',sans-serif;color:{{ sel.recC }}">{{ sel.recTitle }}</span>
+          <span style="font:500 11.5px 'Manrope',sans-serif;color:#6B7671">{{ sel.recSub }}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button onClick="{{ fakeRoute }}" style="flex:1;height:48px;border:1.5px solid #0E5F4F;border-radius:24px;background:#fff;color:#0E5F4F;font:700 14px 'Manrope',sans-serif;cursor:pointer">{{ t.route }}</button>
+        <button onClick="{{ tankHere }}" style="flex:1;height:48px;border:none;border-radius:24px;background:#0E5F4F;color:#fff;font:700 14px 'Manrope',sans-serif;cursor:pointer">{{ t.tanked_here }}</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ SNACKBAR ══════════ -->
+  <sc-if value="{{ hasSnack }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;left:20px;right:20px;bottom:84px;background:#17211C;color:#fff;border-radius:12px;padding:13px 16px;font:600 13px 'Manrope',sans-serif;z-index:30;animation:snackIn .2s ease;display:flex;align-items:center;gap:10px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7BC9AE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+    {{ snackbar }}
+  </div>
+  </sc-if>
+
+</div>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;de&quot;,&quot;en&quot;],&quot;default&quot;:&quot;de&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;App&quot;},&quot;defaultFuel&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;e5&quot;,&quot;e10&quot;,&quot;diesel&quot;],&quot;default&quot;:&quot;e10&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;App&quot;},&quot;skipOnboarding&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;App&quot;}}">
+class Component extends DCLogic {
+  state = {
+    screen: null, lang: null, fuel: null, sortBy: 'price',
+    favs: [1, 5], selId: null, obStep: 0, obFuel: 'e10',
+    userName: '', vehName: null,
+    fillups: null, form: null, snackbar: '',
+    radius: 5, alarm: true, apiKey: '',
+  };
+
+  static STATIONS = [
+    { id: 1, brand: 'JET', street: 'Hauptstraße 12', dist: 0.8, e5: 1.789, e10: 1.729, diesel: 1.649, open: true, x: 32, y: 36 },
+    { id: 2, brand: 'ARAL', street: 'Berliner Allee 101', dist: 1.2, e5: 1.809, e10: 1.749, diesel: 1.669, open: true, x: 58, y: 20 },
+    { id: 3, brand: 'Shell', street: 'Am Ring 3', dist: 1.5, e5: 1.819, e10: 1.759, diesel: 1.679, open: true, x: 72, y: 56 },
+    { id: 4, brand: 'ESSO', street: 'Gartenweg 44', dist: 2.1, e5: 1.799, e10: 1.739, diesel: 1.659, open: false, x: 18, y: 64 },
+    { id: 5, brand: 'STAR', street: 'Industriestraße 7', dist: 2.4, e5: 1.779, e10: 1.719, diesel: 1.639, open: true, x: 44, y: 76 },
+    { id: 6, brand: 'HEM', street: 'Lindenplatz 2', dist: 3.0, e5: 1.784, e10: 1.724, diesel: 1.644, open: true, x: 84, y: 34 },
+  ];
+
+  static SEED = [
+    { date: '2026-07-05', brand: 'STAR', fuel: 'e10', liters: 41.2, price: 1.719, odo: 48210, full: true },
+    { date: '2026-06-20', brand: 'JET', fuel: 'e10', liters: 39.8, price: 1.699, odo: 47590, full: true },
+    { date: '2026-06-04', brand: 'ARAL', fuel: 'e10', liters: 42.5, price: 1.739, odo: 46980, full: true },
+    { date: '2026-05-18', brand: 'JET', fuel: 'e10', liters: 40.1, price: 1.689, odo: 46330, full: true },
+    { date: '2026-04-30', brand: 'Shell', fuel: 'e10', liters: 43.0, price: 1.749, odo: 45700, full: true },
+    { date: '2026-04-12', brand: 'HEM', fuel: 'e10', liters: 38.6, price: 1.709, odo: 45080, full: true },
+    { date: '2026-03-28', brand: 'JET', fuel: 'e10', liters: 41.9, price: 1.679, odo: 44450, full: true },
+    { date: '2026-03-10', brand: 'ESSO', fuel: 'e10', liters: 40.4, price: 1.699, odo: 43820, full: true },
+  ];
+
+  static L = {
+    de: {
+      nav_home: 'Start', nav_st: 'Tankstellen', nav_map: 'Karte', nav_stats: 'Statistik',
+      greet: 'Guten Morgen', best_near: 'Günstigste in der Nähe', per_l: '€/l',
+      open: 'Geöffnet', closed: 'Geschlossen', km: 'km entfernt',
+      quick_cons: 'Ø Verbrauch', quick_month: 'Diesen Monat', quick_last: 'Zuletzt gezahlt',
+      recent: 'Letzte Tankungen', see_all: 'Alle ansehen',
+      add_title: 'Tankung erfassen', save: 'Speichern',
+      date: 'Datum', station: 'Tankstelle', fuel: 'Kraftstoff', liters: 'Liter',
+      ppl: 'Preis pro Liter (€)', odo: 'Kilometerstand', fulltank: 'Vollgetankt', total: 'Gesamt',
+      st_title: 'Tankstellen', sort_price: 'Preis', sort_dist: 'Entfernung', map_title: 'Karte',
+      stats_title: 'Statistik', s_cost: 'Kosten pro Monat', s_avg: 'Ø Verbrauch', s_avgp: 'Ø Preis',
+      s_total: 'Ausgaben (5 Monate)', s_km: 'Gefahrene km', fills: 'Alle Tankungen',
+      set_title: 'Einstellungen', set_lang: 'Sprache', set_fuel: 'Standard-Kraftstoff',
+      set_radius: 'Suchradius', set_alarm: 'Preisalarm', set_alarm_sub: 'Benachrichtigung bei günstigen Preisen',
+      set_api: 'Tankerkönig API-Key', set_api_sub: 'Für Live-Spritpreise (MTS-K)',
+      route: 'Route', tanked_here: 'Hier getankt',
+      ob1_t: 'Willkommen bei TankApp', ob1_s: 'Spritpreise vergleichen, Tankungen protokollieren und den Verbrauch im Blick behalten.',
+      ob2_t: 'Dein Fahrzeug', ob2_s: 'Welchen Kraftstoff tankst du normalerweise?',
+      ob3_t: 'Standort freigeben', ob3_s: 'Damit wir die günstigsten Tankstellen in deiner Nähe finden. Die Preise kommen live von der Tankerkönig-API (MTS-K).',
+      next: 'Weiter', skip: 'Überspringen', start: "Los geht's",
+      saved: 'Tankung gespeichert', l100: 'l/100 km', veh: 'VW Golf 1.5 TSI',
+      snack_route: 'Route wird geöffnet …',
+      rec_now: 'Jetzt tanken', rec_wait: 'Lieber warten',
+      rec_now_sub: 'unter dem 7-Tage-Schnitt – guter Zeitpunkt', rec_wait_sub: 'über dem 7-Tage-Schnitt – Prognose: abends günstiger',
+      chart_t: 'Preisverlauf', chart_7d: '7 Tage', forecast: 'Prognose',
+      ad: 'ANZEIGE', ad_ph: 'Werbeplatz · Banner 320×50',
+      your_name: 'Dein Name', veh_name: 'Fahrzeug', profile: 'Profil',
+    },
+    en: {
+      nav_home: 'Home', nav_st: 'Stations', nav_map: 'Map', nav_stats: 'Stats',
+      greet: 'Good morning', best_near: 'Cheapest nearby', per_l: '€/l',
+      open: 'Open', closed: 'Closed', km: 'km away',
+      quick_cons: 'Avg. consumption', quick_month: 'This month', quick_last: 'Last paid',
+      recent: 'Recent fill-ups', see_all: 'See all',
+      add_title: 'Log fill-up', save: 'Save',
+      date: 'Date', station: 'Station', fuel: 'Fuel', liters: 'Liters',
+      ppl: 'Price per liter (€)', odo: 'Odometer', fulltank: 'Filled up completely', total: 'Total',
+      st_title: 'Stations', sort_price: 'Price', sort_dist: 'Distance', map_title: 'Map',
+      stats_title: 'Statistics', s_cost: 'Cost per month', s_avg: 'Avg. consumption', s_avgp: 'Avg. price',
+      s_total: 'Spent (5 months)', s_km: 'Distance driven', fills: 'All fill-ups',
+      set_title: 'Settings', set_lang: 'Language', set_fuel: 'Default fuel',
+      set_radius: 'Search radius', set_alarm: 'Price alert', set_alarm_sub: 'Notify me about low prices',
+      set_api: 'Tankerkönig API key', set_api_sub: 'For live fuel prices (MTS-K)',
+      route: 'Directions', tanked_here: 'Fueled here',
+      ob1_t: 'Welcome to TankApp', ob1_s: 'Compare fuel prices, log fill-ups and keep an eye on your consumption.',
+      ob2_t: 'Your vehicle', ob2_s: 'Which fuel do you usually get?',
+      ob3_t: 'Share location', ob3_s: 'So we can find the cheapest stations near you. Prices come live from the Tankerkönig API (MTS-K).',
+      next: 'Next', skip: 'Skip', start: "Let's go",
+      saved: 'Fill-up saved', l100: 'l/100 km', veh: 'VW Golf 1.5 TSI',
+      snack_route: 'Opening directions …',
+      rec_now: 'Fill up now', rec_wait: 'Better wait',
+      rec_now_sub: 'below the 7-day average – good time', rec_wait_sub: 'above the 7-day average – forecast: cheaper tonight',
+      chart_t: 'Price history', chart_7d: '7 days', forecast: 'Forecast',
+      ad: 'AD', ad_ph: 'Ad slot · banner 320×50',
+      your_name: 'Your name', veh_name: 'Vehicle', profile: 'Profile',
+    },
+  };
+
+  blankForm() {
+    return { date: '2026-07-12', stationId: 1, fuel: this.curFuel(), liters: '', price: '', odo: '', full: true };
+  }
+  curLang() { return this.state.lang ?? this.props.lang ?? 'de'; }
+  curFuel() { return this.state.fuel ?? this.props.defaultFuel ?? 'e10'; }
+  curScreen() { return this.state.screen ?? (this.props.skipOnboarding ? 'home' : 'onboarding'); }
+  fills() { return this.state.fillups ?? Component.SEED; }
+
+  fmt(x, dec = 2) {
+    const s = x.toFixed(dec);
+    return this.curLang() === 'de' ? s.replace('.', ',') : s;
+  }
+  splitPrice(p) {
+    const s = p.toFixed(3);
+    const main = this.curLang() === 'de' ? s.slice(0, 4).replace('.', ',') : s.slice(0, 4);
+    return { main, sup: s.slice(4) };
+  }
+  fmtDate(iso) {
+    const [y, m, d] = iso.split('-');
+    return this.curLang() === 'de' ? `${d}.${m}.${y.slice(2)}` : `${m}/${d}/${y.slice(2)}`;
+  }
+  parseNum(s) {
+    const v = parseFloat(String(s).replace(',', '.'));
+    return isNaN(v) ? 0 : v;
+  }
+  fuelLabelOf(k) { return { e5: 'Super E5', e10: 'Super E10', diesel: 'Diesel' }[k]; }
+
+  // deterministic mock price history (7 days) + 3-step forecast
+  chartFor(s, fuel) {
+    const base = s[fuel];
+    const hist = [];
+    for (let i = 0; i < 7; i++) {
+      const d = 6 - i;
+      hist.push(i === 6 ? base : base + 0.018 * Math.sin(s.id * 2.7 + d * 1.1) + 0.012 * Math.cos(d * 0.7 - s.id));
+    }
+    const avg = hist.reduce((a, b) => a + b, 0) / 7;
+    const now = base < avg - 0.003;
+    const fore = now ? [base + 0.006, base + 0.013, base + 0.009] : [base - 0.007, base - 0.018, base - 0.012];
+    const all = [...hist, ...fore];
+    const min = Math.min(...all), max = Math.max(...all);
+    const y = v => (12 + (max - v) / ((max - min) || 1) * 60).toFixed(1);
+    const x = i => (i * (300 / 9)).toFixed(1);
+    const pt = (v, i) => x(i) + ',' + y(v);
+    return {
+      histPts: hist.map((v, i) => pt(v, i)).join(' '),
+      forePts: [hist[6], ...fore].map((v, j) => pt(v, 6 + j)).join(' '),
+      hiStr: this.fmt(max, 3), loStr: this.fmt(min, 3),
+      now, ct: Math.abs(base - avg) * 100,
+    };
+  }
+
+  go(screen) { this.setState({ screen, snackbar: '' }); }
+  snack(msg) {
+    this.setState({ snackbar: msg });
+    clearTimeout(this._snackT);
+    this._snackT = setTimeout(() => this.setState({ snackbar: '' }), 2200);
+  }
+
+  chipStyle(active) {
+    return {
+      height: 34, borderRadius: 17, padding: '0 14px', cursor: 'pointer',
+      font: "700 12px 'Manrope',sans-serif",
+      border: active ? '1.5px solid #0E5F4F' : '1.5px solid #ECEFEA',
+      background: active ? '#0E5F4F' : '#fff',
+      color: active ? '#fff' : '#17211C',
+    };
+  }
+
+  fuelChipsFor(current, onPick) {
+    return ['e5', 'e10', 'diesel'].map(k => ({
+      label: this.fuelLabelOf(k),
+      st: this.chipStyle(current === k),
+      onClick: (e) => { e.stopPropagation(); onPick(k); },
+    }));
+  }
+
+  renderVals() {
+    const t = Component.L[this.curLang()];
+    const screen = this.curScreen();
+    const fuel = this.curFuel();
+    const fills = this.fills();
+    const form = this.state.form ?? this.blankForm();
+    const STS = Component.STATIONS;
+
+    // consumption per fill-up (vs previous full)
+    const withCons = fills.map((f, i) => {
+      const prev = fills[i + 1];
+      let cons = null;
+      if (prev && f.full && prev.full && f.odo > prev.odo) cons = f.liters / (f.odo - prev.odo) * 100;
+      return { ...f, cons };
+    });
+    const consVals = withCons.filter(f => f.cons).map(f => f.cons);
+    const avgCons = consVals.length ? consVals.reduce((a, b) => a + b, 0) / consVals.length : 0;
+    const avgPrice = fills.reduce((a, f) => a + f.price, 0) / fills.length;
+    const totalCost = fills.reduce((a, f) => a + f.liters * f.price, 0);
+    const totalKm = fills[0].odo - fills[fills.length - 1].odo;
+    const monthCost = fills.filter(f => f.date.startsWith('2026-07')).reduce((a, f) => a + f.liters * f.price, 0);
+
+    const fillRow = (f) => ({
+      brand: f.brand,
+      initials: f.brand.slice(0, 2).toUpperCase(),
+      dateStr: this.fmtDate(f.date),
+      litersStr: this.fmt(f.liters, 1),
+      ppl: this.fmt(f.price, 3),
+      totalStr: this.fmt(f.liters * f.price, 2) + ' €',
+      consStr: f.cons ? this.fmt(f.cons, 1) + ' ' + t.l100 : '—',
+    });
+
+    // stations sorted
+    const sorted = [...STS].sort((a, b) =>
+      this.state.sortBy === 'price' ? a[fuel] - b[fuel] : a.dist - b.dist);
+    const minPrice = Math.min(...STS.filter(s => s.open).map(s => s[fuel]));
+    const stationRow = (s) => {
+      const sp = this.splitPrice(s[fuel]);
+      const fav = this.state.favs.includes(s.id);
+      return {
+        brand: s.brand, street: s.street, distStr: this.fmt(s.dist, 1),
+        openStr: s.open ? t.open : t.closed,
+        openC: s.open ? '#0E5F4F' : '#B4552D',
+        openBg: s.open ? '#E5F0EC' : '#F7E8E0',
+        priceMain: sp.main, priceSup: sp.sup,
+        priceC: s[fuel] === minPrice && s.open ? '#0E5F4F' : '#17211C',
+        favFill: fav ? '#E8A33D' : 'none',
+        favStroke: fav ? '#E8A33D' : '#B9C1BB',
+        onFav: (e) => {
+          e.stopPropagation();
+          const favs = fav ? this.state.favs.filter(x => x !== s.id) : [...this.state.favs, s.id];
+          this.setState({ favs });
+        },
+        onOpen: () => this.setState({ selId: s.id }),
+      };
+    };
+
+    const bestS = STS.filter(s => s.open).sort((a, b) => a[fuel] - b[fuel])[0];
+    const bestSp = this.splitPrice(bestS[fuel]);
+
+    // map pins
+    const pins = STS.map(s => {
+      const active = this.state.selId === s.id;
+      return {
+        price: this.splitPrice(s[fuel]).main + this.splitPrice(s[fuel]).sup.replace('', ''),
+        onClick: () => this.setState({ selId: s.id }),
+        st: {
+          position: 'absolute', left: s.x + '%', top: s.y + '%', transform: 'translate(-50%,-50%)',
+          height: 30, borderRadius: 15, padding: '0 10px', cursor: 'pointer',
+          font: "800 12px 'Manrope',sans-serif",
+          background: active ? '#0E5F4F' : '#fff',
+          color: active ? '#fff' : (s.open ? '#17211C' : '#9AA49E'),
+          border: active ? 'none' : '1.5px solid #DDE3DD',
+          boxShadow: '0 3px 8px rgba(23,33,28,0.15)',
+        },
+      };
+    });
+
+    // sel sheet
+    const selS = STS.find(s => s.id === this.state.selId);
+    const priceStr = (p) => { const sp = this.splitPrice(p); return sp.main + sp.sup; };
+    let sel = {};
+    if (selS) {
+      const ch = this.chartFor(selS, fuel);
+      sel = {
+        brand: selS.brand, street: selS.street, distStr: this.fmt(selS.dist, 1),
+        openStr: selS.open ? t.open : t.closed,
+        openC: selS.open ? '#0E5F4F' : '#B4552D',
+        openBg: selS.open ? '#E5F0EC' : '#F7E8E0',
+        e5Str: priceStr(selS.e5) + ' €', e10Str: priceStr(selS.e10) + ' €', dieselStr: priceStr(selS.diesel) + ' €',
+        histPts: ch.histPts, forePts: ch.forePts, hiStr: ch.hiStr, loStr: ch.loStr,
+        recC: ch.now ? '#0E5F4F' : '#B4552D',
+        recTitle: ch.now ? t.rec_now : t.rec_wait,
+        recSub: this.fmt(ch.ct, 1) + ' ct ' + (ch.now ? t.rec_now_sub : t.rec_wait_sub),
+      };
+    }
+
+    // stats bars (Mar–Jul)
+    const months = ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07'];
+    const mLabels = this.curLang() === 'de'
+      ? { '2026-03': 'Mär', '2026-04': 'Apr', '2026-05': 'Mai', '2026-06': 'Jun', '2026-07': 'Jul' }
+      : { '2026-03': 'Mar', '2026-04': 'Apr', '2026-05': 'May', '2026-06': 'Jun', '2026-07': 'Jul' };
+    const mCosts = months.map(m => fills.filter(f => f.date.startsWith(m)).reduce((a, f) => a + f.liters * f.price, 0));
+    const maxCost = Math.max(...mCosts, 1);
+    const bars = months.map((m, i) => ({
+      label: mLabels[m],
+      amtStr: Math.round(mCosts[i]) + ' €',
+      hStr: Math.max(6, Math.round(mCosts[i] / maxCost * 78)) + 'px',
+      bg: i === months.length - 1 ? '#0E5F4F' : '#CFE0DA',
+    }));
+
+    // form
+    const fLiters = this.parseNum(form.liters);
+    const fPrice = this.parseNum(form.price);
+    const fTotal = fLiters * fPrice;
+    const canSave = fLiters > 0 && fPrice > 0 && this.parseNum(form.odo) > 0;
+    const setForm = (patch) => this.setState({ form: { ...form, ...patch } });
+
+    // onboarding
+    const obStep = this.state.obStep;
+    const dot = (i) => ({
+      width: obStep === i ? 22 : 7, height: 7, borderRadius: 4,
+      background: obStep === i ? '#0E5F4F' : '#DDE3DD', transition: 'all .2s',
+    });
+
+    const navC = (s) => screen === s ? '#0E5F4F' : '#9AA49E';
+
+    // personalization + tank recommendation
+    const vehName = this.state.vehName ?? 'VW Golf 1.5 TSI';
+    const greetName = this.state.userName ? t.greet + ', ' + this.state.userName : t.greet;
+    const bestCh = this.chartFor(bestS, fuel);
+    const rec = {
+      title: bestCh.now ? t.rec_now : t.rec_wait,
+      sub: this.fmt(bestCh.ct, 1) + ' ct ' + (bestCh.now ? t.rec_now_sub : t.rec_wait_sub),
+      c: bestCh.now ? '#0E5F4F' : '#B4552D',
+      bg: bestCh.now ? '#E5F0EC' : '#F7E8E0',
+    };
+
+    return {
+      t, fuelLabel: this.fuelLabelOf(fuel),
+      // screens
+      isOnboarding: screen === 'onboarding', isHome: screen === 'home',
+      isStations: screen === 'stations', isMap: screen === 'map',
+      isStats: screen === 'stats', isSettings: screen === 'settings', isAdd: screen === 'add',
+      showNav: ['home', 'stations', 'map', 'stats'].includes(screen),
+      // nav
+      goHome: () => this.go('home'), goStations: () => this.go('stations'),
+      goMap: () => this.go('map'), goStats: () => this.go('stats'),
+      goSettings: () => this.go('settings'),
+      goAdd: () => this.setState({ screen: 'add', form: this.blankForm(), snackbar: '' }),
+      navHomeC: navC('home'), navStC: navC('stations'), navMapC: navC('map'), navStatsC: navC('stats'),
+      // onboarding
+      obIs0: obStep === 0, obIs1: obStep === 1, obIs2: obStep === 2,
+      obDot0: dot(0), obDot1: dot(1), obDot2: dot(2),
+      obBtnLabel: obStep === 2 ? t.start : t.next,
+      obNext: () => obStep < 2 ? this.setState({ obStep: obStep + 1 })
+        : this.setState({ screen: 'home', fuel: this.state.obFuel }),
+      obSkip: () => this.setState({ screen: 'home' }),
+      obFuelLabel: this.fuelLabelOf(this.state.obFuel),
+      obFuelChips: this.fuelChipsFor(this.state.obFuel, (k) => this.setState({ obFuel: k })),
+      // home
+      best: { brand: bestS.brand, street: bestS.street, distStr: this.fmt(bestS.dist, 1), priceMain: bestSp.main, priceSup: bestSp.sup },
+      avgConsStr: this.fmt(avgCons, 1),
+      monthCostStr: Math.round(monthCost) + ' €',
+      lastPriceStr: this.fmt(fills[0].price, 3),
+      recent: withCons.slice(0, 3).map(fillRow),
+      // stations
+      fuelChips: this.fuelChipsFor(fuel, (k) => this.setState({ fuel: k })),
+      toggleSort: () => this.setState({ sortBy: this.state.sortBy === 'price' ? 'dist' : 'price' }),
+      sortLabel: this.state.sortBy === 'price' ? t.sort_price : t.sort_dist,
+      stationList: sorted.map(stationRow),
+      // map
+      pins,
+      // sheet
+      hasSel: !!selS, sel,
+      closeStation: () => this.setState({ selId: null }),
+      stopProp: (e) => e.stopPropagation(),
+      fakeRoute: () => { this.setState({ selId: null }); this.snack(t.snack_route); },
+      tankHere: () => this.setState({
+        selId: null, screen: 'add',
+        form: { ...this.blankForm(), stationId: selS ? selS.id : 1, price: selS ? this.fmt(selS[fuel], 3) : '' },
+      }),
+      // stats
+      avgPriceStr: this.fmt(avgPrice, 3),
+      totalCostStr: Math.round(totalCost) + ' €',
+      totalKmStr: totalKm.toLocaleString(this.curLang() === 'de' ? 'de-DE' : 'en-US'),
+      bars, allFills: withCons.map(fillRow),
+      // form
+      form,
+      stationOpts: STS.map(s => ({ id: s.id, label: s.brand + ' · ' + s.street })),
+      formFuelChips: this.fuelChipsFor(form.fuel, (k) => setForm({ fuel: k })),
+      onFDate: (e) => setForm({ date: e.target.value }),
+      onFStation: (e) => setForm({ stationId: Number(e.target.value) }),
+      onFLiters: (e) => setForm({ liters: e.target.value }),
+      onFPrice: (e) => setForm({ price: e.target.value }),
+      onFOdo: (e) => setForm({ odo: e.target.value }),
+      toggleFull: () => setForm({ full: !form.full }),
+      fullBoxSt: {
+        width: 24, height: 24, borderRadius: 8, flexShrink: 0,
+        border: form.full ? 'none' : '2px solid #DDE3DD',
+        background: form.full ? '#0E5F4F' : '#fff',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+      },
+      formTotalStr: fTotal > 0 ? this.fmt(fTotal, 2) + ' €' : '– €',
+      saveBtnSt: {
+        height: 52, border: 'none', borderRadius: 26, cursor: canSave ? 'pointer' : 'default',
+        background: canSave ? '#0E5F4F' : '#E4E9E4',
+        color: canSave ? '#fff' : '#9AA49E',
+        font: "700 15px 'Manrope',sans-serif",
+      },
+      saveFillup: () => {
+        if (!canSave) return;
+        const st = STS.find(s => s.id === form.stationId) || STS[0];
+        const entry = {
+          date: form.date, brand: st.brand, fuel: form.fuel,
+          liters: fLiters, price: fPrice, odo: this.parseNum(form.odo), full: form.full,
+        };
+        this.setState({ fillups: [entry, ...fills], screen: 'home' });
+        this.snack(t.saved);
+      },
+      // settings
+      setDe: () => this.setState({ lang: 'de' }),
+      setEn: () => this.setState({ lang: 'en' }),
+      langDeSt: this.segSt(this.curLang() === 'de'),
+      langEnSt: this.segSt(this.curLang() === 'en'),
+      radius: this.state.radius, radiusStr: String(this.state.radius),
+      onRadius: (e) => this.setState({ radius: Number(e.target.value) }),
+      toggleAlarm: () => this.setState({ alarm: !this.state.alarm }),
+      alarmTrackSt: {
+        width: 48, height: 28, borderRadius: 14, border: 'none', cursor: 'pointer', padding: 3,
+        background: this.state.alarm ? '#0E5F4F' : '#DDE3DD',
+        display: 'flex', justifyContent: this.state.alarm ? 'flex-end' : 'flex-start',
+        transition: 'background .15s', flexShrink: 0,
+      },
+      alarmKnobSt: { width: 22, height: 22, borderRadius: '50%', background: '#fff' },
+      apiKey: this.state.apiKey,
+      onApiKey: (e) => this.setState({ apiKey: e.target.value }),
+      // personalization & recommendation
+      greetName, rec, vehName,
+      userName: this.state.userName,
+      onName: (e) => this.setState({ userName: e.target.value }),
+      onVehName: (e) => this.setState({ vehName: e.target.value }),
+      // snackbar
+      hasSnack: !!this.state.snackbar, snackbar: this.state.snackbar,
+    };
+  }
+
+  segSt(active) {
+    return {
+      height: 30, borderRadius: 15, padding: '0 16px', border: 'none', cursor: 'pointer',
+      font: "700 12px 'Manrope',sans-serif",
+      background: active ? '#0E5F4F' : 'transparent',
+      color: active ? '#fff' : '#6B7671',
+    };
+  }
+}
+</script>
+</body>
+</html>
